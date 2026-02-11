@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Image AI Analyzer
 
-## Getting Started
+A small Next.js app that lets you **upload an image** and sends it to an API route backed by OpenAI to get a natural-language description from an LLM.
 
-First, run the development server:
+### Tech Stack
+
+- **Framework**: Next.js (App Router)
+- **Language**: TypeScript / React
+- **Styling**: Tailwind CSS
+- **AI**: OpenAI via `process.env.OPENAI_API_KEY`
+
+### Project Structure (high level)
+
+- `src/app/page.tsx` – Server component entry that renders the client app.
+- `src/components/ImageAnalyzerApp.tsx` – Main client component with state and API calls.
+- `src/components/ImageAnalyzerHeader.tsx` – Title and subtitle.
+- `src/components/ImagePreview.tsx` – Uploaded image preview.
+- `src/components/UploadBox.tsx` – File input + submit button.
+- `src/components/ResultBox.tsx` – Shows the AI response.
+- `src/app/api/analizeimage/route.ts` – API route that receives the base64 image and calls OpenAI.
+
+### Getting Started
+
+1. **Install dependencies**
 
 ```bash
-npm run dev
+yarn install
 # or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Configure environment**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create `.env.local` in the project root:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+OPENAI_API_KEY=your_openai_api_key_here
+```
 
-## Learn More
+3. **Run the dev server**
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+yarn dev
+# or
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Then open `http://localhost:3000` in your browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Usage
 
-## Deploy on Vercel
+1. Upload an image using the file picker.
+2. Click **Analyze Image**.
+3. Wait for the AI description to appear in the result box.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The OpenAI API key is **never exposed to the client**; it is only read in server-side code (API route).
+- Environment files like `.env.local` are ignored by Git via the existing `.gitignore`.
